@@ -1,0 +1,66 @@
+{
+  "updatedAt": "2026-02-03",
+  "description": "Deferred initiative 경량 요약. Agent가 진행 가능 여부를 빠르게 판단하기 위한 인덱스.",
+  "initiatives": [
+    {
+      "topic": "payment-strategy",
+      "title": "결제 시스템 확장 전략 및 MVP 설계",
+      "status": "verification",
+      "phase": "verification",
+      "blockedBy": null,
+      "blockedReason": "Human QA 필요: 토스 계정 설정, 테스트 결제, 실서비스 전환",
+      "owner": "human",
+      "nextAction": "토스페이먼츠 개발자센터 가입 및 테스트 API 키 발급",
+      "resumable": false,
+      "progress": "7/10 done"
+    },
+    {
+      "topic": "ai-agent-prompt-workflow",
+      "title": "AI Agent Prompt Workflow (Claude Code)",
+      "status": "draft",
+      "phase": "initiate",
+      "blockedBy": "admin-prompt-playground (subtopic 08: 공통 인프라)",
+      "blockedReason": "admin-prompt-playground의 공통 인프라 인터페이스 완료 대기",
+      "owner": "ai",
+      "nextAction": null,
+      "resumable": false,
+      "progress": "0/6 done"
+    },
+    {
+      "topic": "content-system-enhancement",
+      "title": "콘텐츠 시스템 확장성 개선 및 점성술 콘텐츠화",
+      "status": "active",
+      "phase": "discuss",
+      "blockedBy": null,
+      "blockedReason": "Human 콘텐츠 작성 대기: Moon Phase 8개, Element Compatibility 16개 JSON",
+      "owner": "ai+human",
+      "nextAction": "AI: subtopic 01 Schema.org, 02 Admin UI, 03 스키마 설계 구현 가능",
+      "resumable": true,
+      "progress": "0/6 done (6 decided)"
+    },
+    {
+      "topic": "notification-system",
+      "title": "알림 시스템",
+      "status": "active",
+      "phase": "research",
+      "blockedBy": null,
+      "blockedReason": "Human이 알림 유형 정의 필요 (subtopic 03)",
+      "owner": "human",
+      "nextAction": "어떤 알림을 언제 보낼지 정의",
+      "resumable": false,
+      "progress": "2/7 done"
+    },
+    {
+      "topic": "legal-compliance",
+      "title": "법적 컴플라이언스 및 약관 관리",
+      "status": "draft",
+      "phase": "discuss",
+      "blockedBy": null,
+      "blockedReason": "문서 초안 완료됨. 사업자 정보 수집 및 법무 검토 필요",
+      "owner": "human",
+      "nextAction": "사업자 정보 수집, 법무 검토 후 구현 단계 진행",
+      "resumable": false,
+      "progress": "2/7 done (5 deferred)"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "topic": "arcana-content-community",
+  "title": "Arcana 콘텐츠 & 커뮤니티 플랫폼",
+  "status": "completed",
+  "phase": "done",
+  "createdAt": "2026-01-24",
+  "updatedAt": "2026-01-24",
+  "completedAt": "2026-01-24",
+  "subtopics": [
+    {
+      "id": "01",
+      "title": "콘텐츠 아키텍처",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "decided",
+      "priority": "high",
+      "description": "MD 기반 콘텐츠 서빙 방식, 택소노미, 카드 Key 연동",
+      "decision": "Option A - 현재 시스템 확장 (gray-matter + remark + Zod)",
+      "decidedAt": "2026-01-24",
+      "implemented": true,
+      "research": {
+        "internal": true,
+        "external": true
+      }
+    },
+    {
+      "id": "02",
+      "title": "커뮤니티 구조 설계",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "decided",
+      "priority": "high",
+      "description": "댓글 시스템 (콘텐츠 기반)",
+      "decision": "Option A - 댓글만 (MVP), 확장안은 별도 Initiative로 분리",
+      "decidedAt": "2026-01-24",
+      "implemented": true,
+      "research": {
+        "internal": true,
+        "external": true
+      }
+    },
+    {
+      "id": "03",
+      "title": "레이아웃 & 반응형 전략",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "decided",
+      "priority": "high",
+      "description": "별도 레이아웃 + 디자인 시스템 공유, 768px 브레이크포인트",
+      "decision": "Option A - 완전 별도 레이아웃, 디자인 토큰/폰트/애니메이션은 tarot과 공유",
+      "decidedAt": "2026-01-24",
+      "implemented": true,
+      "research": {
+        "internal": true,
+        "external": true
+      }
+    },
+    {
+      "id": "04",
+      "title": "타로 서비스 연동",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "decided",
+      "priority": "medium",
+      "description": "카드 데이터 공유, 인증 통합, 리딩↔콘텐츠 연결",
+      "decision": "카드 상세 페이지에서 리딩 CTA 제공",
+      "decidedAt": "2026-01-24",
+      "implemented": true,
+      "research": {
+        "internal": true,
+        "external": true
+      }
+    },
+    {
+      "id": "05",
+      "title": "URL 구조 & 라우팅",
+      "category": "architecture",
+      "owner": "human",
+      "status": "decided",
+      "priority": "high",
+      "description": "arcana 하위 path 설계, SEO 고려",
+      "decision": "/tarot/arcana/cards/, /tarot/arcana/docs/ 구조 확정",
+      "decidedAt": "2026-01-24",
+      "implemented": true,
+      "research": {
+        "internal": true,
+        "external": false
+      }
+    },
+    {
+      "id": "06",
+      "title": "MVP 범위 정의",
+      "category": "implementation",
+      "owner": "human",
+      "status": "decided",
+      "priority": "high",
+      "description": "Phase 1 기능 범위, 우선순위 결정",
+      "decision": "현재 상태로 MVP 완료 (JSON 기반 카드 + 댓글 + 기본 문서)",
+      "decidedAt": "2026-01-24",
+      "implemented": true,
+      "research": {
+        "internal": false,
+        "external": false
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "date": "2026-01-24",
+      "subtopic": "01",
+      "decision": "콘텐츠 아키텍처 - Option A 채택",
+      "details": "기존 gray-matter + remark 파이프라인 확장, Zod 스키마 추가, generateStaticParams로 정적 생성"
+    },
+    {
+      "date": "2026-01-24",
+      "subtopic": "02",
+      "decision": "커뮤니티 - Option A 채택 (댓글만)",
+      "details": "콘텐츠 기반 댓글만 MVP 범위, 해석요청/피드/역할확장은 별도 Initiative(drafts/community-expansion)로 분리"
+    },
+    {
+      "date": "2026-01-24",
+      "subtopic": "03",
+      "decision": "레이아웃 - Option A 채택 (별도 + 디자인 공유)",
+      "details": "arcana 전용 레이아웃 컴포넌트, 디자인 토큰(@theme)/폰트/애니메이션은 tarot과 공유, 768px 브레이크포인트"
+    },
+    {
+      "date": "2026-01-24",
+      "subtopic": "05",
+      "decision": "URL 구조 확정",
+      "details": "/tarot/arcana/cards/, /tarot/arcana/docs/ 현재 구현대로 확정"
+    },
+    {
+      "date": "2026-01-24",
+      "subtopic": "06",
+      "decision": "MVP 범위 확정",
+      "details": "현재 상태로 MVP 완료 - JSON 기반 78장 카드 정보 + Firestore 댓글 + 스프레드 문서"
+    }
+  ],
+  "implementation": {
+    "completedFeatures": [
+      "Arcana 전용 레이아웃 (반응형: 데스크톱 헤더 + 모바일 GNB)",
+      "카드 목록 페이지 (78장 전체, 수트 필터링)",
+      "카드 상세 페이지 (JSON 데이터 기반, MD 확장 가능)",
+      "Firestore 실시간 댓글 시스템 (CRUD 전체)",
+      "문서 시스템 (사이드바, 카테고리 네비, 페이지네이션)",
+      "타로 서비스 연동 CTA",
+      "콘텐츠 로더 (MD 없어도 JSON fallback)"
+    ],
+    "routes": [
+      "/tarot/arcana/ - 메인 페이지",
+      "/tarot/arcana/cards/ - 카드 목록",
+      "/tarot/arcana/cards/[cardId] - 카드 상세 (78장)",
+      "/tarot/arcana/docs/ - 문서 메인",
+      "/tarot/arcana/docs/[category]/[section]/[article] - 문서 상세"
+    ],
+    "pendingForFuture": [
+      "Major Arcana MD 콘텐츠 작성 (Phase 2)",
+      "Minor Arcana MD 콘텐츠 작성 (Phase 2)",
+      "스프레드 가이드 보강 (Phase 2)",
+      "커뮤니티 확장 (별도 Initiative)"
+    ]
+  },
+  "codeChanges": [
+    {
+      "date": "2026-01-24",
+      "type": "cleanup",
+      "files": ["next.config.js", "package.json"],
+      "description": "미사용 @next/mdx 설정 제거, nodemon 스크립트 제거"
+    },
+    {
+      "date": "2026-01-24",
+      "type": "bugfix",
+      "files": ["arcana/_lib/hooks/use-comments.ts"],
+      "description": "동기적 setState 에러 수정"
+    }
+  ],
+  "sharedResources": {
+    "designSystem": {
+      "tokens": "globals.css @theme (bg-tarot-*, text-tarot-*, etc.)",
+      "fonts": "font-tarot-sans (Pretendard), font-tarot-display (Noto Serif KR)",
+      "animations": "_lib/animations/nav-variants.ts (SPRING, DURATION)",
+      "uiComponents": "shadcn 기반 공통 컴포넌트"
+    },
+    "data": {
+      "cards": "_data/cards (getCardById, etc.)",
+      "auth": "_lib/hooks/use-tarot-auth"
+    }
+  },
+  "relatedInitiatives": [
+    {
+      "path": "drafts/community-expansion",
+      "relation": "future",
+      "description": "커뮤니티 확장 (Phase 2+)"
+    }
+  ],
+  "participants": ["human", "claude"],
+  "relatedPrd": [],
+  "meetings": [],
+  "reports": []
+}

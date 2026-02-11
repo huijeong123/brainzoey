@@ -1,0 +1,86 @@
+{
+  "topic": "astrology-integration",
+  "title": "점성술 기능 통합",
+  "status": "completed",
+  "phase": "complete",
+  "createdAt": "2026-02-01",
+  "updatedAt": "2026-02-01",
+  "completedAt": "2026-02-01",
+  "subtopics": [
+    {
+      "id": "01",
+      "slug": "documentation-consolidation",
+      "title": "문서 통합",
+      "status": "done",
+      "category": "documentation",
+      "owner": "ai",
+      "priority": "high",
+      "completedAt": "2026-02-01"
+    },
+    {
+      "id": "02",
+      "slug": "moon-phase-calculation",
+      "title": "Moon Phase 계산 구현",
+      "status": "done",
+      "category": "implementation",
+      "owner": "ai",
+      "priority": "critical",
+      "dependencies": [],
+      "completedAt": "2026-02-01"
+    },
+    {
+      "id": "03",
+      "slug": "mercury-retrograde-data",
+      "title": "Mercury Retrograde 데이터",
+      "status": "done",
+      "category": "implementation",
+      "owner": "ai",
+      "priority": "high",
+      "dependencies": [],
+      "completedAt": "2026-02-01"
+    },
+    {
+      "id": "04",
+      "slug": "element-compatibility",
+      "title": "Element Compatibility",
+      "status": "done",
+      "category": "implementation",
+      "owner": "ai",
+      "priority": "high",
+      "dependencies": [],
+      "completedAt": "2026-02-01"
+    },
+    {
+      "id": "05",
+      "slug": "daily-context-generation",
+      "title": "Daily Context 생성",
+      "status": "done",
+      "category": "implementation",
+      "owner": "ai",
+      "priority": "critical",
+      "dependencies": ["02", "03", "04"],
+      "completedAt": "2026-02-01"
+    },
+    {
+      "id": "06",
+      "slug": "ai-prompt-integration",
+      "title": "AI 프롬프트 통합",
+      "status": "done",
+      "category": "implementation",
+      "owner": "ai",
+      "priority": "medium",
+      "dependencies": ["05"],
+      "completedAt": "2026-02-01"
+    }
+  ],
+  "participants": ["human", "claude"],
+  "relatedPrd": [],
+  "meetings": [],
+  "reports": [],
+  "progress": {
+    "total": 6,
+    "completed": 6,
+    "inProgress": 0,
+    "pending": 0
+  }
+}

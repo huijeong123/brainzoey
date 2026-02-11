@@ -1,0 +1,110 @@
+{
+  "topic": "legal-compliance",
+  "title": "법적 컴플라이언스 및 약관 관리",
+  "status": "draft",
+  "phase": "discuss",
+  "createdAt": "2026-01-24",
+  "updatedAt": "2026-01-24",
+  "blockedBy": null,
+  "subtopics": [
+    {
+      "id": "01",
+      "title": "법적 요구사항 리서치",
+      "category": "research",
+      "owner": "ai",
+      "status": "done",
+      "priority": "high",
+      "description": "전자상거래법, 개인정보보호법 등 필수 요건 정리",
+      "research": {
+        "internal": true,
+        "external": true
+      }
+    },
+    {
+      "id": "02",
+      "title": "문서 구조 설계",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "done",
+      "priority": "high",
+      "description": "MD 기반 문서, 버전 관리 구조"
+    },
+    {
+      "id": "03",
+      "title": "푸터 컴포넌트",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "deferred",
+      "priority": "high",
+      "description": "사업자 정보, 법적 링크, 웹/웹뷰 분기",
+      "note": "문서 초안 작성 완료 후 구현 단계로 연기"
+    },
+    {
+      "id": "04",
+      "title": "약관 동의 플로우",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "deferred",
+      "priority": "high",
+      "description": "가입 시 동의, 변경 시 재동의",
+      "note": "문서 초안 작성 완료 후 구현 단계로 연기"
+    },
+    {
+      "id": "05",
+      "title": "버전 관리 시스템",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "deferred",
+      "priority": "medium",
+      "description": "약관 버전 추적, 변경 이력",
+      "note": "문서 초안 작성 완료 후 구현 단계로 연기"
+    },
+    {
+      "id": "06",
+      "title": "마이페이지 연동",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "deferred",
+      "priority": "medium",
+      "description": "약관 열람, 동의 내역",
+      "note": "문서 초안 작성 완료 후 구현 단계로 연기"
+    },
+    {
+      "id": "07",
+      "title": "노출 위치 매핑",
+      "category": "experience",
+      "owner": "human",
+      "status": "deferred",
+      "priority": "high",
+      "description": "어디에 무엇을 노출할지 결정",
+      "note": "문서 초안 작성 완료 후 UI/UX 설계 단계로 연기"
+    }
+  ],
+  "requiredDocuments": [
+    "이용약관",
+    "개인정보처리방침",
+    "사업자정보",
+    "환불/취소정책",
+    "커뮤니티 가이드라인"
+  ],
+  "completedDocuments": [
+    "이용약관 (초안)",
+    "개인정보처리방침 (초안)",
+    "환불/취소정책 (초안)",
+    "청소년 보호정책 (초안)",
+    "커뮤니티 가이드라인 (초안)",
+    "사업자 정보 가이드 (초안)"
+  ],
+  "nextSteps": [
+    "사업자 정보 수집 및 입력",
+    "법무 검토 (변호사 검토 권장)",
+    "문서 플레이스홀더 교체",
+    "푸터 컴포넌트 구현",
+    "약관 페이지 구현",
+    "약관 동의 시스템 구현"
+  ],
+  "participants": ["human", "claude"],
+  "relatedPrd": [],
+  "meetings": [],
+  "reports": []
+}

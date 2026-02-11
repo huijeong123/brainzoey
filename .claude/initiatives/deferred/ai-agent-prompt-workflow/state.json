@@ -1,0 +1,58 @@
+{
+  "topic": "ai-agent-prompt-workflow",
+  "title": "AI Agent Prompt Workflow (Claude Code)",
+  "status": "draft",
+  "phase": "initiate",
+  "createdAt": "2025-01-28",
+  "updatedAt": "2025-01-28",
+  "blockedBy": "admin-prompt-playground (subtopic 08: 공통 인프라)",
+  "subtopics": [
+    {
+      "id": "01",
+      "title": "공통 인프라 API 활용",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "pending"
+    },
+    {
+      "id": "02",
+      "title": "데이터 캐싱 전략",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "pending"
+    },
+    {
+      "id": "03",
+      "title": "테스트 실행 자동화",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "pending"
+    },
+    {
+      "id": "04",
+      "title": "AI 분석 파이프라인",
+      "category": "implementation",
+      "owner": "ai+human",
+      "status": "pending"
+    },
+    {
+      "id": "05",
+      "title": "DB 반영 워크플로우",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "pending"
+    },
+    {
+      "id": "06",
+      "title": "이터레이션 사이클",
+      "category": "experience",
+      "owner": "ai+human",
+      "status": "pending"
+    }
+  ],
+  "participants": ["human", "claude"],
+  "relatedInitiatives": ["admin-prompt-playground"],
+  "relatedPrd": [],
+  "meetings": [],
+  "reports": []
+}

@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "description": "Tarot reading simulation results index",
+  "createdAt": "2026-02-04",
+  "updatedAt": "2026-02-04",
+  "simulations": [
+    {
+      "id": "sim-001",
+      "timestamp": "2026-02-04T10:02:33.072166Z",
+      "question": "지금 새로운 일을 시작하기에 좋은 때인가요?",
+      "spread": "three-card",
+      "persona": "hayul",
+      "provider": "google",
+      "model": "gemini-2.0-flash",
+      "path": "2026-02-04/sim-001.json"
+    }
+  ],
+  "promptVersions": [
+    {
+      "id": "v1",
+      "name": "Default (from code)",
+      "createdAt": "2026-02-04",
+      "source": "prompt.service.ts DEFAULT_PROMPTS"
+    }
+  ],
+  "stats": {
+    "totalSimulations": 1,
+    "byPersona": {},
+    "bySpread": {}
+  }
+}

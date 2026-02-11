@@ -1,0 +1,58 @@
+{
+  "topic": "reading-simulation-skill",
+  "title": "Claude Code Reading Simulation Skill",
+  "status": "active",
+  "phase": "execute",
+  "createdAt": "2026-02-04",
+  "updatedAt": "2026-02-04T11:30:00Z",
+  "subtopics": [
+    {
+      "id": 1,
+      "title": "Basic Simulation Skill",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "completed",
+      "research": {
+        "internal": true,
+        "external": false
+      },
+      "completedAt": "2026-02-04T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "title": "Result Storage",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "completed",
+      "completedAt": "2026-02-04T10:30:00Z"
+    },
+    {
+      "id": 3,
+      "title": "A/B Testing Skill",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "title": "Test & Verify",
+      "category": "verification",
+      "owner": "human",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "title": "Reading Quality Agent",
+      "category": "design",
+      "owner": "ai",
+      "status": "in-progress",
+      "research": {
+        "internal": true,
+        "external": true
+      }
+    }
+  ],
+  "assignedAgents": ["architect-advisor", "content-strategist", "ux-expert", "design-system-expert", "product-strategist"],
+  "participants": ["human", "claude"],
+  "relatedPrd": []
+}

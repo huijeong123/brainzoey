@@ -1,0 +1,200 @@
+{
+  "topic": "payment-strategy",
+  "title": "결제 시스템 확장 전략 및 MVP 설계",
+  "status": "verification",
+  "createdAt": "2026-01-22",
+  "updatedAt": "2026-01-23",
+  "phase": "verification",
+  "subtopics": [
+    {
+      "id": 1,
+      "slug": "toss-payments",
+      "title": "토스페이먼츠 분석",
+      "category": "research",
+      "status": "done",
+      "owner": "ai",
+      "priority": "high",
+      "decision": "토스페이먼츠 SDK v2 선택, App-in-Toss는 Phase 3"
+    },
+    {
+      "id": 2,
+      "slug": "dual-strategy",
+      "title": "이원화 전략 (국내/해외)",
+      "category": "architecture",
+      "status": "done",
+      "owner": "ai",
+      "priority": "high",
+      "decision": "국내(토스) + 해외(Polar) 이원화"
+    },
+    {
+      "id": 3,
+      "slug": "mor-selection",
+      "title": "MoR 선택",
+      "category": "architecture",
+      "status": "done",
+      "owner": "ai",
+      "priority": "high",
+      "decision": "Polar (4% + $0.40, 개발자 친화적)"
+    },
+    {
+      "id": 4,
+      "slug": "abstraction-layer",
+      "title": "추상화 레이어 설계",
+      "category": "architecture",
+      "status": "done",
+      "owner": "ai",
+      "priority": "high",
+      "decision": "PaymentProvider 인터페이스 + PaymentContext 라우팅"
+    },
+    {
+      "id": 5,
+      "slug": "db-schema",
+      "title": "DB 스키마 설계",
+      "category": "implementation",
+      "status": "done",
+      "owner": "ai",
+      "priority": "medium",
+      "decision": "Payment/Refund 타입 정의 완료"
+    },
+    {
+      "id": 6,
+      "slug": "pricing",
+      "title": "가격 정책",
+      "category": "experience",
+      "status": "done",
+      "owner": "ai",
+      "priority": "medium",
+      "decision": "4단계 Luna 패키지 (10/30/50/100)"
+    },
+    {
+      "id": 7,
+      "slug": "mvp-implementation",
+      "title": "MVP 코드 구현",
+      "category": "implementation",
+      "status": "done",
+      "owner": "ai",
+      "priority": "high",
+      "decision": "토스 Provider, API, UI 완료"
+    },
+    {
+      "id": 8,
+      "slug": "toss-account-setup",
+      "title": "토스페이먼츠 계정 설정",
+      "category": "human-action",
+      "status": "pending",
+      "owner": "human",
+      "priority": "high",
+      "description": "개발자센터 가입, 테스트 API 키 발급, .env.local 설정"
+    },
+    {
+      "id": 9,
+      "slug": "integration-test",
+      "title": "테스트 결제 QA",
+      "category": "verification",
+      "status": "pending",
+      "owner": "human",
+      "priority": "high",
+      "description": "정상/취소/실패 시나리오, Luna 지급 확인",
+      "dependencies": [8]
+    },
+    {
+      "id": 10,
+      "slug": "production-launch",
+      "title": "실서비스 전환",
+      "category": "human-action",
+      "status": "pending",
+      "owner": "human",
+      "priority": "medium",
+      "description": "사업자 심사, 실결제 키 발급, 배포",
+      "dependencies": [9],
+      "checklist": "checklists/production-launch.md"
+    }
+  ],
+  "participants": ["human", "claude"],
+  "relatedPrd": [],
+  "roadmap": {
+    "phase1": {
+      "name": "MVP",
+      "target": "토스페이먼츠 SDK v2",
+      "features": ["웹 결제위젯", "Luna 충전"],
+      "fee": "~3%"
+    },
+    "phase2": {
+      "name": "Growth (해외 확장)",
+      "target": "Polar (MoR)",
+      "features": ["해외 결제", "세금/환불 자동"],
+      "fee": "4% + $0.40"
+    },
+    "phase3": {
+      "name": "토스 앱 확장",
+      "target": "앱인토스",
+      "features": ["mTLS 인증", "토스 앱 내 결제"],
+      "fee": "별도 협의"
+    },
+    "phase4": {
+      "name": "Scale (비용 최적화)",
+      "target": "Stripe",
+      "features": ["미국 법인 설립 후", "MoR 수수료 절감"],
+      "fee": "2.9% + $0.30"
+    }
+  },
+  "monetization": {
+    "model": "credit-based",
+    "packages": ["luna-10", "luna-30", "luna-50", "luna-100"],
+    "reason": [
+      "일회성 결제 → MoR 수수료 부담 감소",
+      "유저 이탈해도 매출 확보",
+      "글로벌 가격 차별화 용이"
+    ]
+  },
+  "uxDecisions": {
+    "chargeButtonLocation": [
+      "/tarot/my 페이지에 Luna 충전 버튼",
+      "Luna 부족 시 자동 모달"
+    ],
+    "redirectAfterPayment": "원래 페이지로 복귀 (useReturnUrl 훅)",
+    "errorHandling": "토스트 메시지 (sonner, duration: Infinity)"
+  },
+  "implementation": {
+    "completed": [
+      "sonner 설치 및 토스트 컴포넌트",
+      "useReturnUrl 훅 구현",
+      "TossPaymentProvider 구현",
+      "PaymentService 구현",
+      "결제 API 엔드포인트 생성",
+      "LunaChargeModal UI 컴포넌트",
+      "결제 성공/실패 페이지"
+    ],
+    "files": {
+      "types": [
+        "src/app/tarot/_lib/types/db/payment.ts",
+        "src/app/tarot/_lib/types/db/refund.ts"
+      ],
+      "constants": [
+        "src/app/tarot/_lib/payment/constants.ts"
+      ],
+      "providers": [
+        "src/app/tarot/_lib/payment/providers/toss.provider.ts"
+      ],
+      "services": [
+        "src/app/tarot/_lib/services/payment.service.ts"
+      ],
+      "api": [
+        "src/app/api/tarot/payment/create/route.ts",
+        "src/app/api/tarot/payment/confirm/route.ts",
+        "src/app/api/tarot/payment/webhook/toss/route.ts"
+      ],
+      "components": [
+        "src/app/tarot/_components/payment/luna-charge-modal.tsx",
+        "src/app/tarot/_components/payment/luna-charge-context.tsx"
+      ],
+      "pages": [
+        "src/app/tarot/payment/success/page.tsx",
+        "src/app/tarot/payment/fail/page.tsx"
+      ]
+    }
+  },
+  "checklists": {
+    "productionLaunch": "checklists/production-launch.md"
+  }
+}

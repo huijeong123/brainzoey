@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm build:*)",
+      "Read(//Users/sonjunhyek/works/zenga/**)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(ls:*)",
+      "Bash(tree:*)",
+      "Bash(git rm:*)",
+      "Bash(git mv:*)"
+    ],
+    "additionalDirectories": [
+      "/Users/sonjunhyek/works/zenga/apps/web/.claude/simulations/{prompts,analysis"
+    ]
+  }
+}

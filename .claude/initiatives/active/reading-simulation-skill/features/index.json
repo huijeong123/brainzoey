@@ -1,0 +1,260 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-02-04",
+  "owner": "product-strategist",
+  "summary": {
+    "total": 9,
+    "backlog": 0,
+    "inProgress": 0,
+    "completed": 7,
+    "rejected": 2
+  },
+  "priorityDistribution": {
+    "P0": ["feat-008", "feat-002"],
+    "P1": ["feat-001", "feat-005", "feat-006"],
+    "P2": ["feat-003", "feat-007"],
+    "P3": ["feat-004"]
+  },
+  "moscow": {
+    "must": ["feat-008", "feat-002"],
+    "should": ["feat-001", "feat-005", "feat-006"],
+    "could": ["feat-003", "feat-007"],
+    "wont": ["feat-004"]
+  },
+  "features": [
+    {
+      "id": "feat-001",
+      "name": "Emotion Classifier",
+      "category": "intelligence",
+      "status": "completed",
+      "priority": "P1",
+      "moscow": "should",
+      "rice": {
+        "reach": 12000,
+        "impact": 2,
+        "confidence": 0.6,
+        "effort": 3,
+        "score": 4800
+      },
+      "dependencies": ["feat-008"],
+      "completedAt": "2026-02-04",
+      "file": "completed/feat-001-emotion-classifier.md",
+      "deliverables": [
+        "lib/emotion-classifier.ts",
+        "lib/test-emotion-classifier.ts"
+      ]
+    },
+    {
+      "id": "feat-002",
+      "name": "Question Type Classifier",
+      "category": "intelligence",
+      "status": "completed",
+      "priority": "P0",
+      "moscow": "must",
+      "rice": {
+        "reach": 15000,
+        "impact": 2,
+        "confidence": 0.7,
+        "effort": 3,
+        "score": 7000
+      },
+      "dependencies": ["feat-008"],
+      "completedAt": "2026-02-04",
+      "file": "completed/feat-002-question-type-classifier.md",
+      "deliverables": [
+        "lib/question-classifier.ts",
+        "lib/test-question-classifier.ts"
+      ]
+    },
+    {
+      "id": "feat-003",
+      "name": "User Experience Level Estimator",
+      "category": "intelligence",
+      "status": "completed",
+      "priority": "P2",
+      "moscow": "could",
+      "rice": {
+        "reach": 8000,
+        "impact": 1,
+        "confidence": 0.5,
+        "effort": 3,
+        "score": 1333
+      },
+      "dependencies": ["feat-005"],
+      "completedAt": "2026-02-04",
+      "file": "completed/feat-003-user-experience-level-estimator.md",
+      "deliverables": [
+        "lib/experience-estimator.ts",
+        "lib/test-experience-estimator.ts"
+      ]
+    },
+    {
+      "id": "feat-004",
+      "name": "Reading History Tracker",
+      "category": "infrastructure",
+      "status": "rejected",
+      "priority": "P3",
+      "moscow": "wont",
+      "rice": {
+        "reach": 3000,
+        "impact": 2,
+        "confidence": 0.5,
+        "effort": 10,
+        "score": 300
+      },
+      "dependencies": [],
+      "blockers": ["DB schema design", "Data pipeline infrastructure"],
+      "file": "rejected/feat-004-reading-history-tracker.md",
+      "rejectedAt": "2026-02-04",
+      "rejectionReason": "Initiative 레벨 작업 (DB 인프라 + 프라이버시 정책). Draft initiative로 이동: .claude/initiatives/draft/reading-history-tracker/"
+    },
+    {
+      "id": "feat-005",
+      "name": "Persona Matcher",
+      "category": "ux",
+      "status": "completed",
+      "priority": "P1",
+      "moscow": "should",
+      "rice": {
+        "reach": 10000,
+        "impact": 2,
+        "confidence": 0.7,
+        "effort": 5,
+        "score": 2800
+      },
+      "dependencies": ["feat-002"],
+      "completedAt": "2026-02-04",
+      "file": "completed/feat-005-persona-matcher.md",
+      "deliverables": [
+        "lib/persona-matcher.ts",
+        "lib/test-persona-matcher.ts"
+      ]
+    },
+    {
+      "id": "feat-006",
+      "name": "Depth Controller",
+      "category": "intelligence",
+      "status": "completed",
+      "priority": "P1",
+      "moscow": "should",
+      "rice": {
+        "reach": 10000,
+        "impact": 2,
+        "confidence": 0.6,
+        "effort": 4,
+        "score": 3000
+      },
+      "dependencies": ["feat-002"],
+      "completedAt": "2026-02-04",
+      "file": "completed/feat-006-depth-controller.md",
+      "deliverables": [
+        "lib/depth-controller.ts",
+        "lib/test-depth-controller.ts"
+      ]
+    },
+    {
+      "id": "feat-007",
+      "name": "Cultural Pattern Detector",
+      "category": "intelligence",
+      "status": "rejected",
+      "priority": "P2",
+      "moscow": "could",
+      "rice": {
+        "reach": 5000,
+        "impact": 2,
+        "confidence": 0.4,
+        "effort": 7,
+        "score": 571
+      },
+      "dependencies": ["feat-002"],
+      "file": "rejected/feat-007-cultural-pattern-detector.md",
+      "rejectedAt": "2026-02-04",
+      "rejectionReason": "외부 리서치 필요 (한국 타로 커뮤니티 데이터 50개 분석, 문화 심리학 연구). Human action 필요."
+    },
+    {
+      "id": "feat-008",
+      "name": "Multi-dimensional Quality Metrics",
+      "category": "quality",
+      "status": "completed",
+      "priority": "P0",
+      "moscow": "must",
+      "rice": {
+        "reach": 15000,
+        "impact": 3,
+        "confidence": 0.8,
+        "effort": 5,
+        "score": 7200
+      },
+      "dependencies": [],
+      "completedAt": "2026-02-04",
+      "file": "completed/feat-008-multi-dimensional-quality-metrics.md",
+      "deliverables": [
+        "lib/quality-metrics.ts",
+        "lib/types.ts",
+        "lib/evaluator.ts",
+        "lib/test-metrics.ts",
+        "lib/run-test.cjs"
+      ]
+    },
+    {
+      "id": "feat-009",
+      "name": "Result Format Enhancement",
+      "category": "ux",
+      "status": "completed",
+      "priority": "P0",
+      "moscow": "must",
+      "rice": {
+        "reach": 15000,
+        "impact": 2,
+        "confidence": 0.9,
+        "effort": 3,
+        "score": 9000
+      },
+      "dependencies": [],
+      "completedAt": "2026-02-04",
+      "file": "completed/feat-009-result-format-enhancement.md",
+      "deliverables": [
+        "design/visual-system.md",
+        "design/ux-guidelines.md"
+      ]
+    }
+  ],
+  "roadmap": {
+    "shortTerm": {
+      "period": "Month 1",
+      "features": ["feat-008", "feat-002"],
+      "theme": "Core Foundation"
+    },
+    "midTerm": {
+      "period": "Month 2-3",
+      "features": ["feat-001", "feat-006", "feat-005"],
+      "theme": "Intelligence Layer"
+    },
+    "longTerm": {
+      "period": "Month 4-6",
+      "features": ["feat-003", "feat-007"],
+      "theme": "Advanced Features"
+    },
+    "backlog": {
+      "features": ["feat-004"],
+      "theme": "Infrastructure (Deferred)"
+    }
+  },
+  "riceRanking": [
+    { "rank": 1, "id": "feat-008", "score": 7200 },
+    { "rank": 2, "id": "feat-002", "score": 7000 },
+    { "rank": 3, "id": "feat-001", "score": 4800 },
+    { "rank": 4, "id": "feat-006", "score": 3000 },
+    { "rank": 5, "id": "feat-005", "score": 2800 },
+    { "rank": 6, "id": "feat-003", "score": 1333 },
+    { "rank": 7, "id": "feat-007", "score": 571 },
+    { "rank": 8, "id": "feat-004", "score": 300 }
+  ],
+  "assumptions": {
+    "mau": 5000,
+    "dailyReadings": 500,
+    "monthlyReadings": 15000,
+    "serviceMaturity": "early-stage",
+    "notes": "PMF 검증 중, 품질 개선이 최우선"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "topic": "notification-system",
+  "title": "알림 시스템",
+  "status": "active",
+  "phase": "research",
+  "createdAt": "2026-01-24",
+  "updatedAt": "2026-01-24",
+  "blockedBy": null,
+  "subtopics": [
+    {
+      "id": "01",
+      "title": "알림 채널 리서치",
+      "category": "research",
+      "owner": "ai",
+      "status": "done",
+      "priority": "high",
+      "description": "카카오, 이메일, 웹푸시 등 채널별 특성 분석",
+      "completedAt": "2026-01-24",
+      "output": "research/channel-comparison.md"
+    },
+    {
+      "id": "02",
+      "title": "비용 분석",
+      "category": "research",
+      "owner": "ai",
+      "status": "done",
+      "priority": "high",
+      "description": "채널별 비용 대비 도달률/전환율 분석",
+      "completedAt": "2026-01-24",
+      "output": "research/channel-comparison.md"
+    },
+    {
+      "id": "03",
+      "title": "알림 유형 정의",
+      "category": "architecture",
+      "owner": "human",
+      "status": "pending",
+      "priority": "high",
+      "description": "어떤 알림을 언제 보낼지 정의"
+    },
+    {
+      "id": "04",
+      "title": "카카오 알림톡 연동",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "pending",
+      "priority": "medium",
+      "description": "알림톡 API 연동, 템플릿 관리",
+      "blockedBy": "03"
+    },
+    {
+      "id": "05",
+      "title": "이메일 발송",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "pending",
+      "priority": "medium",
+      "description": "Resend 연동 (트랜잭션 이메일)",
+      "blockedBy": "03"
+    },
+    {
+      "id": "06",
+      "title": "웹 푸시 연동",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "pending",
+      "priority": "low",
+      "description": "Firebase FCM 웹 푸시 연동",
+      "blockedBy": "03"
+    },
+    {
+      "id": "07",
+      "title": "알림 관리 시스템",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "pending",
+      "priority": "medium",
+      "description": "템플릿, 발송 로그, 재시도",
+      "blockedBy": ["04", "05"]
+    }
+  ],
+  "channelRecommendation": {
+    "primary": {
+      "channel": "카카오 알림톡",
+      "provider": "솔라피 (Solapi)",
+      "cost": "7-13원/건",
+      "useCase": "결제/환불 등 트랜잭션"
+    },
+    "secondary": {
+      "channel": "이메일",
+      "provider": "Resend",
+      "cost": "무료 (3K/월) → $20/월 (50K)",
+      "useCase": "비밀번호 재설정, 영수증"
+    },
+    "tertiary": {
+      "channel": "웹 푸시",
+      "provider": "Firebase FCM",
+      "cost": "무료",
+      "useCase": "리딩 완료, 리마인더"
+    }
+  },
+  "costEstimate": {
+    "initial": {
+      "dau": 100,
+      "monthly": "~₩10,000"
+    },
+    "growth": {
+      "dau": 1000,
+      "monthly": "~₩100,000"
+    },
+    "stable": {
+      "dau": 5000,
+      "monthly": "~₩430,000"
+    }
+  },
+  "research": [
+    {
+      "type": "external",
+      "file": "research/channel-comparison.md",
+      "date": "2026-01-24",
+      "summary": "국내/해외 알림 채널 비교, 비용 분석, 파이프라인 설계"
+    }
+  ],
+  "participants": ["human", "claude"],
+  "relatedPrd": [],
+  "meetings": [],
+  "reports": []
+}

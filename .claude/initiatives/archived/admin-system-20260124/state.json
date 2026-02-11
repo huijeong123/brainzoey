@@ -1,0 +1,473 @@
+{
+  "topic": "admin-system",
+  "title": "통합 관리자 시스템",
+  "status": "completed",
+  "phase": "archive",
+  "createdAt": "2026-01-24",
+  "updatedAt": "2026-01-24",
+  "completedAt": "2026-01-24",
+  "blockedBy": null,
+  "subtopics": [
+    {
+      "id": "01",
+      "title": "Admin 레이아웃 설계",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "done",
+      "priority": "high",
+      "description": "좌측 sidebar 기반 확장 가능한 레이아웃",
+      "completedAt": "2026-01-24",
+      "output": [
+        "src/app/admin/_components/admin-sidebar.tsx",
+        "src/app/admin/layout.tsx"
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Admin Design System",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "done",
+      "priority": "high",
+      "description": "Admin 전용 디자인 토큰, 컴포넌트, 애니메이션 가이드라인",
+      "completedAt": "2026-01-24",
+      "output": "research/admin-design-system.md"
+    },
+    {
+      "id": "03",
+      "title": "사용자 역할 시스템 설계",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "done",
+      "priority": "high",
+      "description": "default/partner/expert/admin 역할, Firebase Custom Claims, Firestore 구조",
+      "completedAt": "2026-01-24",
+      "output": "research/user-role-system.md"
+    },
+    {
+      "id": "04",
+      "title": "Admin API 아키텍처",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "done",
+      "priority": "high",
+      "description": "API 응답 표준화, 레이어 구조, 에러 핸들링",
+      "completedAt": "2026-01-24",
+      "output": "research/admin-api-architecture.md"
+    },
+    {
+      "id": "05",
+      "title": "사용자 관리 기능 구현",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "done",
+      "priority": "high",
+      "description": "역할 토글, 승인/거절, 제재 관리",
+      "completedAt": "2026-01-24",
+      "output": [
+        "src/features/admin/types/profile.ts",
+        "src/features/admin/repositories/partner-profile.repository.ts",
+        "src/features/admin/repositories/expert-profile.repository.ts",
+        "src/app/api/admin/users/[userId]/partner-profile/route.ts",
+        "src/app/api/admin/users/[userId]/expert-profile/route.ts"
+      ],
+      "note": "Feature slice 원칙 준수: 타입/Repository는 features/admin에, API는 app/api에 유지"
+    },
+    {
+      "id": "06",
+      "title": "결제/환불 관리 구현",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "done",
+      "priority": "high",
+      "description": "결제 내역 조회, 환불 처리 UI",
+      "completedAt": "2026-01-24",
+      "output": "src/app/admin/payments/page.tsx",
+      "note": "UI 완성, API 연동 필요"
+    },
+    {
+      "id": "07",
+      "title": "리뷰/신고 관리 구현",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "done",
+      "priority": "medium",
+      "description": "리뷰 목록, 숨김/삭제, 신고 처리",
+      "completedAt": "2026-01-24",
+      "output": [
+        "src/features/admin/types/review.ts",
+        "src/features/admin/repositories/user-review.repository.ts",
+        "src/features/admin/services/admin-review.service.ts",
+        "src/app/api/admin/reviews/route.ts",
+        "src/app/api/admin/reviews/[reviewId]/route.ts",
+        "src/app/api/admin/reviews/[reviewId]/moderate/route.ts",
+        "src/app/api/admin/reviews/stats/route.ts",
+        "src/app/admin/reviews/page.tsx",
+        "src/app/admin/reviews/_components/review-table.tsx",
+        "src/app/admin/reviews/_components/moderation-dialog.tsx"
+      ],
+      "note": "user_reviews 컬렉션 기반 리뷰 관리 시스템 완성. arcana_comments 모더레이션은 별도 작업으로 진행 가능"
+    },
+    {
+      "id": "08",
+      "title": "수익 대시보드",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "done",
+      "priority": "medium",
+      "description": "매출, 사용자 통계 대시보드",
+      "completedAt": "2026-01-24",
+      "output": "src/app/admin/page.tsx",
+      "note": "기본 대시보드 완성, 차트/API 연동 필요"
+    },
+    {
+      "id": "09",
+      "title": "AI 템플릿 관리",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "done",
+      "priority": "medium",
+      "description": "프롬프트, 페르소나 관리",
+      "completedAt": "2026-01-24",
+      "output": [
+        "src/app/api/admin/prompts/route.ts",
+        "src/app/api/admin/prompts/[type]/route.ts",
+        "src/app/admin/prompts/page.tsx",
+        "src/app/admin/_components/admin-sidebar.tsx"
+      ],
+      "note": "프롬프트 관리 시스템 완성: API 표준 인증 미들웨어 통합, 프롬프트 목록/편집 UI, 버전 히스토리 및 롤백 기능. 페르소나 관리는 하드코딩 상태로 별도 작업 필요"
+    },
+    {
+      "id": "10",
+      "title": "콘텐츠/커뮤니티 관리",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "done",
+      "priority": "low",
+      "description": "arcana 콘텐츠, 댓글 관리",
+      "blockedBy": null,
+      "completedAt": "2026-01-24",
+      "output": [
+        "src/features/admin/types/comment.ts",
+        "src/features/admin/repositories/arcana-comment.repository.ts",
+        "src/features/admin/services/admin-comment.service.ts",
+        "src/app/api/admin/comments/route.ts",
+        "src/app/api/admin/comments/[commentId]/route.ts",
+        "src/app/api/admin/comments/[commentId]/moderate/route.ts",
+        "src/app/api/admin/comments/stats/route.ts",
+        "src/app/admin/comments/page.tsx",
+        "src/app/admin/comments/_components/comment-table.tsx",
+        "src/app/admin/comments/_components/moderation-dialog.tsx",
+        "src/app/admin/comments/_components/index.ts",
+        "src/app/admin/_components/admin-sidebar.tsx"
+      ],
+      "note": "Arcana 댓글 관리 시스템 완성: arcana_comments 컬렉션 기반 모더레이션 (숨김/삭제/복원), 신고 처리, 통계 조회 기능 구현"
+    }
+  ],
+  "approvals": [
+    {
+      "topic": "역할 시스템 설계",
+      "approved": true,
+      "date": "2026-01-24",
+      "details": {
+        "roles": ["default", "partner", "expert", "admin"],
+        "approach": "Hybrid (roles 플래그 + 프로필 컬렉션 분리)",
+        "multiRole": "partner+expert 조합 가능",
+        "storage": "Custom Claims (플래그) + Firestore (상세)"
+      }
+    },
+    {
+      "topic": "Admin Design System",
+      "approved": true,
+      "date": "2026-01-24",
+      "details": {
+        "colorScheme": "Light (Gray + Indigo)",
+        "animations": "300ms 이하, 피드백/상태용만",
+        "readability": "가독성 최우선",
+        "components": "shadcn/ui 적극 활용"
+      }
+    },
+    {
+      "topic": "Admin API 아키텍처",
+      "approved": true,
+      "date": "2026-01-24",
+      "details": {
+        "pattern": "Layered (Repository → Service → Route)",
+        "responseFormat": "표준화 (success/error)",
+        "reuse": "Repository/Service 레이어 Client와 공유"
+      }
+    },
+    {
+      "topic": "리뷰 시스템",
+      "approved": true,
+      "date": "2026-01-24",
+      "details": {
+        "existing": "arcana_comments (reportCount, isHidden)",
+        "new": "user_reviews (Partner/Expert 평가용)",
+        "moderation": "신고 5회 자동 숨김 + Admin 수동 처리"
+      }
+    }
+  ],
+  "implementationPlan": {
+    "phase1": {
+      "name": "API 기반 구축",
+      "priority": "highest",
+      "status": "done",
+      "completedAt": "2026-01-24",
+      "tasks": [
+        "API 응답 헬퍼 (api-response.ts)",
+        "에러 클래스 (api-error.ts)",
+        "공통 API 타입 정의 (api.ts)",
+        "Admin 인증 미들웨어 (auth-middleware.ts)",
+        "API 핸들러 래퍼 (api-handler.ts)"
+      ],
+      "output": [
+        "src/shared/lib/api-response.ts",
+        "src/shared/lib/api-error.ts",
+        "src/shared/lib/api-handler.ts",
+        "src/shared/types/api.ts",
+        "src/app/api/admin/_lib/auth-middleware.ts"
+      ]
+    },
+    "phase2": {
+      "name": "사용자 관리",
+      "priority": "high",
+      "status": "done",
+      "completedAt": "2026-01-24",
+      "tasks": [
+        "TarotProfile roles 필드 확장",
+        "사용자 목록 API + UI",
+        "역할 토글 API + UI",
+        "제재 관리 API + UI",
+        "Firebase Custom Claims 연동"
+      ],
+      "output": [
+        "src/app/admin/users/page.tsx",
+        "src/app/api/admin/users/route.ts",
+        "src/app/api/admin/users/[userId]/roles/route.ts",
+        "src/app/api/admin/users/[userId]/suspend/route.ts",
+        "src/app/api/admin/stats/route.ts",
+        "src/app/api/admin/_lib/services/custom-claims.service.ts"
+      ],
+      "note": "partner_profiles, expert_profiles 컬렉션은 Phase 3로 이동 (필요 시)"
+    },
+    "phase3": {
+      "name": "리뷰/신고 관리",
+      "priority": "medium",
+      "status": "done",
+      "completedAt": "2026-01-24",
+      "tasks": [
+        "user_reviews 컬렉션 구조",
+        "리뷰 목록 API + UI",
+        "모더레이션 API + UI",
+        "자동 숨김 처리 로직"
+      ],
+      "output": [
+        "src/features/admin/types/review.ts",
+        "src/features/admin/repositories/user-review.repository.ts",
+        "src/features/admin/services/admin-review.service.ts",
+        "src/app/api/admin/reviews/",
+        "src/app/admin/reviews/"
+      ],
+      "note": "arcana_comments 모더레이션은 별도 작업으로 진행 가능"
+    },
+    "phase4": {
+      "name": "대시보드 고도화",
+      "priority": "medium",
+      "status": "done",
+      "tasks": [
+        "AI API 호출 로깅 시스템 (구조 완성, 실제 로깅은 나중에 개선)",
+        "유저 통계 수집 (전체/신규/증가 추이)",
+        "결제 유저 비율 계산",
+        "모델별 토큰 사용량 집계",
+        "비용 계산 로직 (AI 비용 + 결제 수수료)",
+        "통계 API 엔드포인트",
+        "차트 컴포넌트 (Recharts)",
+        "대시보드 UI 업데이트",
+        "수익성 분석 API"
+      ],
+      "output": [
+        "src/features/admin/types/analytics.ts",
+        "src/features/admin/repositories/ai-api-log.repository.ts",
+        "src/features/admin/config/model-pricing.ts",
+        "src/features/admin/config/payment-fees.ts",
+        "src/features/admin/utils/ai-logging.ts",
+        "src/features/admin/services/admin-analytics.service.ts",
+        "src/features/admin/services/cost-calculation.service.ts",
+        "src/shared/libs/ai/providers/logging.provider.ts",
+        "src/shared/libs/ai/factory.ts (수정)",
+        "src/app/tarot/_lib/types/db/payment.ts (fee, netAmount 필드 추가)",
+        "src/app/tarot/_lib/services/payment.service.ts (수수료 자동 계산)",
+        "src/app/tarot/_lib/repositories/firestore/payment.repository.ts (findPayingUserIds 추가)",
+        "src/app/api/admin/analytics/",
+        "src/app/admin/_components/charts/",
+        "src/app/admin/page.tsx (업데이트)"
+      ],
+      "research": [
+        "research/dashboard-analytics.md",
+        "research/dashboard-analytics-solution.md",
+        "research/ai-logging-architecture.md",
+        "research/posthog-vs-firestore-strategy.md",
+        "research/cost-calculation-formula.md",
+        "research/ai-logging-implementation-guide.md",
+        "research/implementation-plan.md",
+        "research/SUMMARY.md"
+      ],
+      "note": "Recharts 설치 필요: npm install recharts. AI API 로깅 완료: interpretation (individual/synthesis), refine-question, follow-up 모두 적용. 결제 수수료는 자동 계산됨.",
+      "completedAt": "2026-01-24"
+    }
+  },
+  "roleSystem": {
+    "roles": ["default", "partner", "expert", "admin"],
+    "approach": "hybrid",
+    "description": "roles 플래그 + 역할별 프로필 컬렉션 분리",
+    "collections": {
+      "tarot_profiles": "roles 플래그, 상태 요약",
+      "partner_profiles": "파트너 상세 정보",
+      "expert_profiles": "전문가 상세 정보",
+      "role_applications": "역할 신청 이력",
+      "user_reviews": "사용자 리뷰 (partner/expert)"
+    }
+  },
+  "designSystem": {
+    "colorScheme": "light (gray + indigo)",
+    "readability": {
+      "priority": "highest",
+      "fontWeight": "medium for labels, semibold for headings",
+      "contrast": "WCAG AA compliant (4.5:1 minimum)",
+      "lineHeight": "relaxed for body text"
+    },
+    "animations": {
+      "allowed": ["fade", "slide", "scale", "skeleton", "spinner"],
+      "forbidden": ["bounce", "complex transforms", "auto-play", "long transitions"],
+      "maxDuration": "300ms"
+    },
+    "components": {
+      "shared": "shadcn/ui from @/shared/components/ui",
+      "admin": "src/app/admin/_components/"
+    }
+  },
+  "apiArchitecture": {
+    "pattern": "layered (Repository → Service → Route)",
+    "responseFormat": "standardized (success/error)",
+    "authentication": "Firebase ID Token + Custom Claims",
+    "errorCodes": ["AUTH_REQUIRED", "FORBIDDEN", "NOT_FOUND", "VALIDATION_ERROR", "CONFLICT", "INTERNAL_ERROR"]
+  },
+  "implementedFeatures": {
+    "layout": {
+      "type": "sidebar",
+      "components": ["AdminSidebar", "AdminLayout"]
+    },
+    "dashboard": {
+      "components": ["StatCard", "QuickActionCard"],
+      "stats": ["총 사용자", "총 수익", "총 리딩", "활성 사용자"]
+    },
+    "payments": {
+      "tabs": ["전체 결제", "환불 요청"],
+      "features": ["검색", "필터", "내보내기", "환불 승인/거절 UI"]
+    }
+  },
+  "research": [
+    {
+      "type": "internal",
+      "file": "research/user-role-system.md",
+      "date": "2026-01-24",
+      "summary": "역할 시스템 설계: Hybrid approach (roles 플래그 + 프로필 분리)"
+    },
+    {
+      "type": "internal",
+      "file": "research/admin-design-system.md",
+      "date": "2026-01-24",
+      "summary": "Admin Design System 가이드라인: 색상, 애니메이션, 컴포넌트, 가독성"
+    },
+    {
+      "type": "internal",
+      "file": "research/admin-api-architecture.md",
+      "date": "2026-01-24",
+      "summary": "API 아키텍처: 응답 표준화, 레이어 구조, 에러 핸들링"
+    },
+    {
+      "type": "internal",
+      "file": "research/dashboard-analytics.md",
+      "date": "2026-01-24",
+      "summary": "대시보드 분석 기능 요구사항 정리"
+    },
+    {
+      "type": "internal",
+      "file": "research/dashboard-analytics-solution.md",
+      "date": "2026-01-24",
+      "summary": "대시보드 고도화 솔루션 제안"
+    },
+    {
+      "type": "internal",
+      "file": "research/ai-logging-architecture.md",
+      "date": "2026-01-24",
+      "summary": "AI API 공통 로깅 아키텍처: LoggingAIProvider 래퍼 패턴"
+    },
+    {
+      "type": "internal",
+      "file": "research/posthog-vs-firestore-strategy.md",
+      "date": "2026-01-24",
+      "summary": "PostHog vs Firestore 역할 분담 전략: 이중 로깅"
+    },
+    {
+      "type": "internal",
+      "file": "research/cost-calculation-formula.md",
+      "date": "2026-01-24",
+      "summary": "비용 계산 공식: AI 비용 + 결제 수수료 + 인프라 비용"
+    },
+    {
+      "type": "internal",
+      "file": "research/implementation-plan.md",
+      "date": "2026-01-24",
+      "summary": "AI 로깅 및 비용 계산 구현 계획"
+    },
+    {
+      "type": "external",
+      "source": "Firebase RBAC docs, Medium articles",
+      "date": "2026-01-24",
+      "summary": "Custom Claims + Firestore 하이브리드 권장"
+    }
+  ],
+  "existingResources": {
+    "auth": "src/features/admin/ (Firebase Email Link)",
+    "routes": "src/app/admin/",
+    "api": "src/app/api/admin/",
+    "comments": "arcana_comments (reportCount, isHidden 지원)"
+  },
+  "decisions": [
+    {
+      "topic": "역할 저장 방식",
+      "choice": "Hybrid: roles 플래그 + 역할별 프로필 컬렉션",
+      "date": "2026-01-24",
+      "reason": "다중 역할 지원 + 역할별 상세 정보 분리"
+    },
+    {
+      "topic": "Firebase Custom Claims 사용",
+      "choice": "Yes - 간단한 플래그만 (isPartner, isExpert, isAdmin)",
+      "date": "2026-01-24",
+      "reason": "Security Rules에서 빠른 권한 체크"
+    },
+    {
+      "topic": "애니메이션 기준",
+      "choice": "300ms 이하, 피드백/상태 변화용만 허용",
+      "date": "2026-01-24",
+      "reason": "전문적 분위기 유지, 작업 효율성"
+    },
+    {
+      "topic": "가독성 우선",
+      "choice": "WCAG AA 준수, 적절한 font-weight, line-height",
+      "date": "2026-01-24",
+      "reason": "Admin은 효율적 작업 수행이 목적, 가독성 최우선"
+    }
+  ],
+  "participants": ["human", "claude"],
+  "relatedPrd": [".taskmaster/docs/admin-system-phase2.prd.md"],
+  "meetings": [],
+  "reports": [],
+      "documentation": {
+    "architecture": ".claude/initiatives/archived/admin-system-20260124/BULLETPROOF-STRUCTURE.md",
+    "featureReadme": "src/features/admin/README.md",
+    "bulletproofRule": ".cursor/rules/features/bulletproof.mdc"
+  }
+}

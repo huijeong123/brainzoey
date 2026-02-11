@@ -1,0 +1,123 @@
+{
+  "topic": "content-system-enhancement",
+  "title": "콘텐츠 시스템 확장성 개선 및 점성술 콘텐츠화",
+  "status": "active",
+  "phase": "discuss",
+  "createdAt": "2026-02-01",
+  "updatedAt": "2026-02-01",
+  "subtopics": [
+    {
+      "id": "01",
+      "slug": "schema-org-structured-data",
+      "title": "Schema.org 구조화 데이터",
+      "status": "decided",
+      "category": "implementation",
+      "owner": "ai",
+      "priority": "high",
+      "dependencies": [],
+      "output": "구현",
+      "description": "Arcana 페이지에 Schema.org JSON-LD 추가로 SEO 강화"
+    },
+    {
+      "id": "02",
+      "slug": "admin-content-management",
+      "title": "Admin 콘텐츠 관리 UI",
+      "status": "decided",
+      "category": "implementation",
+      "owner": "ai",
+      "priority": "high",
+      "dependencies": [],
+      "output": "구현",
+      "description": "기존 Admin 시스템 확장, Arcana 콘텐츠 편집 UI 구축"
+    },
+    {
+      "id": "03",
+      "slug": "astrology-content-schema",
+      "title": "점성술 콘텐츠 스키마 설계",
+      "status": "decided",
+      "category": "design",
+      "owner": "ai",
+      "priority": "critical",
+      "dependencies": [],
+      "output": "설계 문서 + 스키마 코드",
+      "description": "Moon Phase, Element Compatibility JSON 스키마 설계 및 Zod 검증",
+      "research": {
+        "internal": true,
+        "files": ["research/internal/03-astrology-content-analysis.md"],
+        "completedAt": "2026-02-01"
+      }
+    },
+    {
+      "id": "04",
+      "slug": "moon-phase-content",
+      "title": "Moon Phase 콘텐츠 작성",
+      "status": "decided",
+      "category": "content",
+      "owner": "human",
+      "priority": "medium",
+      "dependencies": ["03"],
+      "output": "JSON 콘텐츠 8개",
+      "description": "8가지 달 위상 해석 콘텐츠 작성 (타로 적용 방법 포함)"
+    },
+    {
+      "id": "05",
+      "slug": "element-compatibility-content",
+      "title": "Element Compatibility 콘텐츠 작성",
+      "status": "decided",
+      "category": "content",
+      "owner": "human",
+      "priority": "medium",
+      "dependencies": ["03"],
+      "output": "JSON 콘텐츠 16개",
+      "description": "16가지 원소 궁합 조합 해석 콘텐츠 작성"
+    },
+    {
+      "id": "06",
+      "slug": "content-migration-ai-integration",
+      "title": "콘텐츠 마이그레이션 및 AI 통합",
+      "status": "decided",
+      "category": "implementation",
+      "owner": "ai",
+      "priority": "high",
+      "dependencies": ["03", "04", "05"],
+      "output": "구현 + 리팩토링",
+      "description": "하드코딩 코드를 콘텐츠 로드 방식으로 전환, AI 프롬프트 통합"
+    }
+  ],
+  "decisions": [
+    {
+      "date": "2026-02-01",
+      "topic": "콘텐츠 스키마 구조",
+      "decision": "Arcana와 동일한 이중 레이어 구조 (JSON + 선택적 MD) 채택",
+      "rationale": "기존 패턴 재사용으로 학습 비용 최소화, SSG/Zod/Admin 파이프라인 재사용 가능"
+    },
+    {
+      "date": "2026-02-01",
+      "topic": "점성술 콘텐츠 위치",
+      "decision": "JSON 파일을 _data/astrology/ 하위에 배치",
+      "rationale": "콘텐츠 종류별 격리, 향후 확장성 확보 (Numerology, Runes 등)"
+    },
+    {
+      "date": "2026-02-01",
+      "topic": "Admin UI 구현 방식",
+      "decision": "기존 Admin 시스템 확장 (features/admin/ 하위에 AdminContentService 추가)",
+      "rationale": "Bulletproof Architecture 패턴 일관성 유지, 인증/권한 시스템 재사용"
+    }
+  ],
+  "participants": ["human", "claude"],
+  "relatedPrd": [],
+  "meetings": [],
+  "reports": [],
+  "progress": {
+    "total": 6,
+    "completed": 0,
+    "decided": 6,
+    "inProgress": 0,
+    "pending": 0
+  },
+  "notes": [
+    "astrology-integration initiative 완료 후 후속 작업",
+    "기존 zodiac 구현 완료: Moon Phase, Mercury Retrograde, Element Compatibility",
+    "콘텐츠 하드코딩 상태: Moon Phase 8개, Element 16개, Mercury 2개 → 총 26개 JSON 필요"
+  ]
+}

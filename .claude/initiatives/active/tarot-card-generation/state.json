@@ -1,0 +1,151 @@
+{
+  "topic": "tarot-card-generation",
+  "title": "타로 카드 이미지 자동 생성 파이프라인",
+  "status": "exploring",
+  "phase": "explore",
+  "iteration": 1,
+  "phaseHistory": ["initiate", "explore"],
+  "createdAt": "2026-02-02",
+  "updatedAt": "2026-02-04",
+  "participants": ["human", "claude"],
+  "assignedAgents": ["architect-advisor", "design-system-expert"],
+  "relatedPrd": [],
+  "subtopics": [
+    {
+      "id": "01",
+      "slug": "design-reference-collection",
+      "title": "타로 카드 구조 및 디자인 레퍼런스 조사",
+      "status": "done",
+      "category": "reference-collection",
+      "priority": "high",
+      "owner": "ai",
+      "description": "78장 타로 카드의 구조(Major/Minor Arcana) 분석, 다양한 타로 덱 스타일 레퍼런스 수집, 디자인 요소 분류",
+      "dependencies": [],
+      "research": {
+        "internal": true,
+        "external": false,
+        "study": true,
+        "experiments": false
+      },
+      "artifacts": ["research/internal/01-zenga-docs-analysis.md"]
+    },
+    {
+      "id": "02",
+      "slug": "image-generation-api-research",
+      "title": "이미지 생성 API/도구 리서치",
+      "status": "done",
+      "category": "research",
+      "priority": "high",
+      "owner": "ai",
+      "description": "DALL-E, Midjourney, Stable Diffusion, Flux 등 이미지 생성 API/도구의 특성, 비용, 제약사항 조사",
+      "dependencies": [],
+      "research": {
+        "internal": false,
+        "external": true,
+        "study": true,
+        "experiments": false
+      },
+      "artifacts": ["research/external/02-image-generation-api-research.md", "research/external/03-extended-research.md"]
+    },
+    {
+      "id": "03",
+      "slug": "latest-methodology-exploration",
+      "title": "최신 이미지 생성 방법론 탐색",
+      "status": "done",
+      "category": "research",
+      "priority": "medium",
+      "owner": "ai",
+      "description": "ControlNet, IP-Adapter, LoRA 등 일관성 유지 기술, 최신 프롬프트 엔지니어링 기법 조사",
+      "dependencies": [],
+      "research": {
+        "internal": false,
+        "external": true,
+        "study": true,
+        "experiments": false
+      },
+      "artifacts": ["research/external/02-image-generation-api-research.md", "research/external/03-extended-research.md"]
+    },
+    {
+      "id": "04",
+      "slug": "prompt-engineering-experiment",
+      "title": "프롬프트 엔지니어링 실험 (소규모)",
+      "status": "done",
+      "category": "experiment",
+      "priority": "high",
+      "owner": "ai",
+      "description": "소수의 카드(3-5장)로 프롬프트, 모델, 파라미터 조합 테스트 및 평가",
+      "dependencies": ["01", "02"],
+      "canStart": true,
+      "research": {
+        "internal": false,
+        "external": false,
+        "study": false,
+        "experiments": true
+      },
+      "artifacts": [
+        "experiments/04-prompt-engineering-experiment.md",
+        "experiments/prompt-templates.md",
+        "experiments/evaluation-criteria.md"
+      ]
+    },
+    {
+      "id": "05",
+      "slug": "pipeline-architecture-design",
+      "title": "파이프라인 아키텍처 초안 설계",
+      "status": "done",
+      "category": "pipeline-design",
+      "priority": "high",
+      "owner": "ai",
+      "description": "Claude Code 내 워크플로우 설계, 입력 데이터 구조, 생성 프로세스, 품질 관리 방안 정의",
+      "dependencies": ["03", "04"],
+      "canStart": true,
+      "research": {
+        "internal": false,
+        "external": false,
+        "study": false,
+        "experiments": false
+      },
+      "artifacts": ["design/05-pipeline-architecture.md"]
+    },
+    {
+      "id": "06",
+      "slug": "prototype-production",
+      "title": "프로토타입 제작 (5-10장)",
+      "status": "pending",
+      "category": "prototyping",
+      "priority": "medium",
+      "owner": "ai",
+      "description": "설계된 파이프라인으로 5-10장 카드 생성, 품질 및 일관성 검증",
+      "dependencies": ["05"],
+      "canStart": true,
+      "research": {
+        "internal": false,
+        "external": false,
+        "study": false,
+        "experiments": true
+      },
+      "artifacts": []
+    },
+    {
+      "id": "07",
+      "slug": "pipeline-implementation",
+      "title": "파이프라인 구현 및 78장 생성",
+      "status": "pending",
+      "category": "implementation",
+      "priority": "medium",
+      "owner": "ai",
+      "description": "검증된 파이프라인으로 78장 전체 생성, 최종 품질 검수",
+      "dependencies": ["06"],
+      "canStart": false,
+      "research": {
+        "internal": false,
+        "external": false,
+        "study": false,
+        "experiments": false
+      },
+      "artifacts": []
+    }
+  ],
+  "meetings": [],
+  "reports": []
+}

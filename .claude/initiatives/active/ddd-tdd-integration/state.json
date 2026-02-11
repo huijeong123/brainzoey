@@ -1,0 +1,193 @@
+{
+  "topic": "ddd-tdd-integration",
+  "title": "DDD/TDD Integration Initiative",
+  "status": "active",
+  "phase": "initiate",
+  "approach": "MVP-First, Validation-Driven",
+  "createdAt": "2026-02-04",
+  "updatedAt": "2026-02-04",
+  "participants": ["human", "claude"],
+  "assignedAgents": ["architect-advisor"],
+  "subtopics": [
+    {
+      "id": "0-1",
+      "title": "DDD 개념 학습",
+      "category": "research",
+      "owner": "human+ai",
+      "status": "pending",
+      "phase": "Phase 0: DDD Study & Validation",
+      "estimatedEffort": "3h",
+      "deliverables": ["research/internal/00-ddd-learning.md"],
+      "research": {
+        "internal": true,
+        "external": false,
+        "study": true
+      },
+      "dependencies": []
+    },
+    {
+      "id": "0-2",
+      "title": "AI 시대 DDD 적합성 분석",
+      "category": "research",
+      "owner": "ai",
+      "status": "pending",
+      "phase": "Phase 0: DDD Study & Validation",
+      "estimatedEffort": "2h",
+      "deliverables": ["research/internal/00-ai-ddd-analysis.md"],
+      "research": {
+        "internal": true,
+        "external": true,
+        "study": false
+      },
+      "dependencies": ["0-1"]
+    },
+    {
+      "id": "0-3",
+      "title": "Next.js 제약 하 DDD 적용 가능성",
+      "category": "research",
+      "owner": "ai",
+      "status": "pending",
+      "phase": "Phase 0: DDD Study & Validation",
+      "estimatedEffort": "2h",
+      "deliverables": ["research/internal/00-nextjs-ddd-tradeoff.md"],
+      "research": {
+        "internal": true,
+        "external": false,
+        "study": false
+      },
+      "dependencies": ["0-1"]
+    },
+    {
+      "id": "0-4",
+      "title": "결론 및 결정",
+      "category": "human-action",
+      "owner": "human",
+      "status": "pending",
+      "phase": "Phase 0: DDD Study & Validation",
+      "estimatedEffort": "1h",
+      "deliverables": ["decisions/00-ddd-adoption-decision.md"],
+      "research": {
+        "internal": false,
+        "external": false,
+        "study": false
+      },
+      "dependencies": ["0-1", "0-2", "0-3"]
+    },
+    {
+      "id": "1-1",
+      "title": "E2E 환경 구축",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "pending",
+      "phase": "Phase 1: E2E Test Verification",
+      "estimatedEffort": "2h",
+      "deliverables": ["subtopics/01-e2e-setup.md"],
+      "research": {
+        "internal": true,
+        "external": false,
+        "study": false
+      },
+      "dependencies": []
+    },
+    {
+      "id": "1-2",
+      "title": "기존 Test Case 실행",
+      "category": "verification",
+      "owner": "ai",
+      "status": "pending",
+      "phase": "Phase 1: E2E Test Verification",
+      "estimatedEffort": "2h",
+      "deliverables": ["verification/01-e2e-test-results.md"],
+      "research": {
+        "internal": false,
+        "external": false,
+        "study": false
+      },
+      "dependencies": ["1-1"]
+    },
+    {
+      "id": "1-3",
+      "title": "Auth Fixture 구현",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "pending",
+      "phase": "Phase 1: E2E Test Verification",
+      "estimatedEffort": "1h",
+      "deliverables": ["tests/e2e/fixtures/auth.fixture.ts"],
+      "research": {
+        "internal": true,
+        "external": false,
+        "study": false
+      },
+      "dependencies": ["1-1"]
+    },
+    {
+      "id": "1-4",
+      "title": "검증 리포트",
+      "category": "verification",
+      "owner": "ai",
+      "status": "pending",
+      "phase": "Phase 1: E2E Test Verification",
+      "estimatedEffort": "1h",
+      "deliverables": ["verification/01-e2e-verification-report.md"],
+      "research": {
+        "internal": false,
+        "external": false,
+        "study": false
+      },
+      "dependencies": ["1-2", "1-3"]
+    }
+  ],
+  "relatedPrd": [],
+  "meetings": [],
+  "reports": [],
+  "decisions": [
+    {
+      "id": "D001",
+      "title": "MVP-First, Validation-Driven Approach",
+      "date": "2026-02-04",
+      "decision": "DDD 필요성을 먼저 검증하고, E2E 테스트를 최우선으로 진행. DDD 도입은 검증 결과에 따라 조건부로 결정.",
+      "rationale": "Human의 DDD 이해도가 낮고, AI 시대 적합성과 Next.js 제약을 고려해야 함. Heavy한 도입을 방지하고 실질적 가치부터 확보.",
+      "status": "approved"
+    }
+  ],
+  "keyMilestones": [
+    {
+      "id": "M1",
+      "title": "Phase 0 완료: DDD 필요성 결정",
+      "description": "DDD 개념 학습, AI 시대 적합성 분석, Next.js 제약 분석 완료 후 Human 최종 결정",
+      "targetDate": "Week 1",
+      "status": "pending"
+    },
+    {
+      "id": "M2",
+      "title": "Phase 1 완료: E2E 테스트 검증",
+      "description": "기존 3개 spec 파일 실행, Auth fixture 구현, 검증 리포트 작성",
+      "targetDate": "Week 2",
+      "status": "pending"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R1",
+      "title": "DDD 학습 비용",
+      "description": "Human의 DDD 이해도 낮음, 학습에 시간 소요",
+      "mitigation": "Phase 0에서 먼저 학습, Human + AI 협업, 학습 후 필요성 판단",
+      "severity": "medium"
+    },
+    {
+      "id": "R2",
+      "title": "DDD가 과도할 수 있음",
+      "description": "Next.js + Node 환경에 DDD가 헤비할 가능성",
+      "mitigation": "Phase 0에서 적합성 분석, Trade-off 분석, Human 최종 결정",
+      "severity": "medium"
+    },
+    {
+      "id": "R3",
+      "title": "기존 기능 사이드 이펙트",
+      "description": "새로운 테스트 추가 시 기존 기능 영향 가능",
+      "mitigation": "Phase 1을 최우선, E2E 테스트로 기존 기능 먼저 검증",
+      "severity": "high"
+    }
+  ]
+}

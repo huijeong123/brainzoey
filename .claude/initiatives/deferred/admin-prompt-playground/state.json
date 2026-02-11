@@ -1,0 +1,101 @@
+{
+  "topic": "admin-prompt-playground",
+  "title": "Admin Prompt Playground",
+  "status": "draft",
+  "phase": "initiate",
+  "createdAt": "2025-01-28",
+  "updatedAt": "2026-01-29",
+  "subtopics": [
+    {
+      "id": "01",
+      "title": "현재 AI 아키텍처 분석",
+      "category": "research",
+      "owner": "ai",
+      "status": "done",
+      "research": {
+        "internal": true,
+        "external": false,
+        "study": true
+      }
+    },
+    {
+      "id": "02",
+      "title": "테스트 입력 UI 설계",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "done",
+      "research": {
+        "internal": true,
+        "external": false
+      }
+    },
+    {
+      "id": "03",
+      "title": "AI 설정 및 파라미터",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "done",
+      "research": {
+        "internal": true,
+        "external": false
+      }
+    },
+    {
+      "id": "04",
+      "title": "프롬프트 템플릿 관리",
+      "category": "architecture",
+      "owner": "ai+human",
+      "status": "pending",
+      "research": {
+        "internal": false,
+        "external": false
+      },
+      "needsDecision": true
+    },
+    {
+      "id": "05",
+      "title": "리딩 시뮬레이션 구현",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "pending",
+      "dependencies": ["01", "02", "03", "04"]
+    },
+    {
+      "id": "06",
+      "title": "결과 추출 및 비용 산정",
+      "category": "implementation",
+      "owner": "ai",
+      "status": "pending",
+      "dependencies": ["01"]
+    },
+    {
+      "id": "07",
+      "title": "비교 및 히스토리",
+      "category": "experience",
+      "owner": "ai",
+      "status": "pending",
+      "dependencies": ["05", "06"]
+    },
+    {
+      "id": "08",
+      "title": "공통 인프라 인터페이스 설계",
+      "category": "architecture",
+      "owner": "ai",
+      "status": "pending",
+      "note": "CLI Agent 워크플로우에서도 소비 가능한 API 설계. 별도 initiative: ai-agent-prompt-workflow"
+    }
+  ],
+  "relatedInitiatives": ["ai-agent-prompt-workflow"],
+  "participants": ["human", "claude"],
+  "relatedPrd": [],
+  "meetings": [],
+  "reports": [],
+  "studyMaterials": [
+    {
+      "id": "study-01",
+      "title": "LLM 테스트 방법론 연구",
+      "path": "./research/study/01-llm-testing-methodology.md",
+      "createdAt": "2025-01-28"
+    }
+  ]
+}
